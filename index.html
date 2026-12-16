@@ -17,7 +17,7 @@
  <p class="notice">Your records are stored locally in this browser on this device. Export a backup regularly from Settings.</p>
 </section>
 <section id="add" class="view"><button class="back" onclick="show('home')">‹ Dashboard</button><h1 class="viewtitle">Add product</h1><div class="muted">Add an online SKU, a physical SKU, or both. At least one is required.</div>
- <form id="productForm"><div class="field"><label for="sku">ONLINE SKU (OPTIONAL)</label><input id="sku" maxlength="100" placeholder="Enter online SKU" autocomplete="off"><div class="fieldhint">Optional. If provided, a barcode preview appears automatically. You can save with only a physical SKU.</div><div id="onlineBarcodePreview" class="barcodebox hidden" style="margin-top:12px"><div id="onlineBarcodeImage"></div><div id="onlineBarcodeValue" class="barcodevalue"></div></div></div><div class="field"><label for="physicalSku">PHYSICAL SKU (OPTIONAL)</label><input id="physicalSku" maxlength="100" placeholder="e.g. PCH-PHX-HRT" autocomplete="off"><div class="fieldhint">Optional. You can save with only an online SKU, only a physical SKU, or both.</div></div><div class="panel"><strong>Scan or upload product image</strong><p class="notice">Choose what to extract. Text OCR and barcode scanning are separate modes; barcode scanning never runs automatically.</p><div class="field"><label for="scanMode">SCAN MODE</label><select id="scanMode" class="selectfield"><option value="ocr">Read label text (OCR only)</option><option value="barcode">Scan barcode only</option></select></div><div class="scan-actions"><button class="secondary" type="button" onclick="document.getElementById('cameraPhoto').click()">◎ Use camera</button><button class="secondary" type="button" onclick="document.getElementById('galleryPhoto').click()">▧ Upload image</button></div><input id="cameraPhoto" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleScanImage(event)"><input id="galleryPhoto" type="file" accept="image/*" class="hidden" onchange="handleScanImage(event)"><div id="scanStatus" class="scanstatus" aria-live="polite"></div></div><div class="field"><label for="brandInput">BRAND / CATEGORY *</label><input id="brandInput" required maxlength="80" placeholder="e.g. Nike" list="brands" autocomplete="off"><datalist id="brands"></datalist></div><div class="field"><label for="typeInput">PRODUCT TYPE / SUBCATEGORY *</label><input id="typeInput" required maxlength="100" placeholder="e.g. Men's running shoes" list="types" autocomplete="off"><datalist id="types"></datalist></div><div class="field"><label for="sizeInput">SIZE (OPTIONAL)</label><input id="sizeInput" maxlength="40" placeholder="e.g. M, 10.5, 32W"></div><div class="field"><label for="notes">NOTES (OPTIONAL)</label><textarea id="notes" maxlength="500" placeholder="Color, size, identifying details…"></textarea></div><button class="primary" type="submit">Save product</button></form></section>
+ <form id="productForm"><div class="field"><label for="sku">ONLINE SKU (OPTIONAL)</label><input id="sku" maxlength="100" placeholder="Enter online SKU" autocomplete="off"><div class="fieldhint">Optional. If provided, a barcode preview appears automatically. You can save with only a physical SKU.</div><div id="onlineBarcodePreview" class="barcodebox hidden" style="margin-top:12px"><div id="onlineBarcodeImage"></div><div id="onlineBarcodeValue" class="barcodevalue"></div></div></div><div class="field"><label for="physicalSku">PHYSICAL SKU (OPTIONAL)</label><input id="physicalSku" maxlength="100" placeholder="e.g. PCH-PHX-HRT" autocomplete="off"><div class="fieldhint">Optional. You can save with only an online SKU, only a physical SKU, or both.</div></div><div class="panel"><strong>Scan or upload product image</strong><p class="notice">Choose what to extract. Text OCR and barcode scanning are separate modes; barcode scanning never runs automatically.</p><div class="field"><label for="scanMode">SCAN MODE</label><select id="scanMode" class="selectfield"><option value="ocr">Read label text (OCR only)</option><option value="warehouse">Warehouse screen · extract multiple SKUs</option><option value="barcode">Scan barcode only</option></select></div><div class="scan-actions"><button class="secondary" type="button" onclick="document.getElementById('cameraPhoto').click()">◎ Use camera</button><button class="secondary" type="button" onclick="document.getElementById('galleryPhoto').click()">▧ Upload image</button></div><input id="cameraPhoto" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleScanImage(event)"><input id="galleryPhoto" type="file" accept="image/*" class="hidden" onchange="handleScanImage(event)"><div id="scanStatus" class="scanstatus" aria-live="polite"></div></div><div class="field"><label for="brandInput">BRAND / CATEGORY *</label><input id="brandInput" required maxlength="80" placeholder="e.g. Nike" list="brands" autocomplete="off"><datalist id="brands"></datalist></div><div class="field"><label for="typeInput">PRODUCT TYPE / SUBCATEGORY *</label><input id="typeInput" required maxlength="100" placeholder="e.g. Men's running shoes" list="types" autocomplete="off"><datalist id="types"></datalist></div><div class="field"><label for="sizeInput">SIZE (OPTIONAL)</label><input id="sizeInput" maxlength="40" placeholder="e.g. M, 10.5, 32W"></div><div class="field"><label for="notes">NOTES (OPTIONAL)</label><textarea id="notes" maxlength="500" placeholder="Color, size, identifying details…"></textarea></div><button class="primary" type="submit">Save product</button></form></section>
 <section id="searchView" class="view"><button class="back" onclick="show('home')">‹ Dashboard</button><h1 class="viewtitle">Search inventory</h1><p class="muted">Filter saved products by brand, item type, size, or SKU.</p><div class="field"><label for="filterText">SKU / KEYWORD</label><input id="filterText" class="search" placeholder="Search either SKU, notes, or product…"></div><div class="filter-grid"><div class="field"><label for="filterBrand">BRAND</label><select id="filterBrand" class="selectfield"><option value="">All brands</option></select></div><div class="field"><label for="filterType">ITEM TYPE</label><select id="filterType" class="selectfield"><option value="">All item types</option></select></div><div class="field"><label for="filterSize">SIZE</label><select id="filterSize" class="selectfield"><option value="">All sizes</option></select></div></div><button class="secondary" style="width:100%;margin:8px 0" onclick="clearSearchFilters()">Clear filters</button><div class="sectionhead"><h2 id="searchCount">All products</h2></div><div id="searchResults"></div></section>
 <section id="studio" class="view"><button class="back" onclick="show('home')">‹ Dashboard</button><h1 class="viewtitle">Barcode studio</h1><div class="muted">Generate a Code 128 barcode with Barcodes Inc.</div><div class="field"><label for="barcodeSku">SKU / VALUE TO ENCODE</label><input id="barcodeSku" placeholder="Enter SKU" maxlength="100"></div><button class="primary" onclick="generateBarcode()">Generate barcode</button><div id="barcodeResult" class="hidden"><div class="barcodebox"><div id="barcodeInner"></div></div><div class="detail-actions"><button class="secondary" onclick="openBarcode()">Open on Barcodes Inc ↗</button><button class="secondary" onclick="printBarcode()">Print label</button></div><p class="notice">Barcode image is requested from Barcodes Inc. Confirm the generated label scans correctly with your workplace equipment before relying on it.</p></div></section>
 <section id="detail" class="view"><button class="back" onclick="show('home')">‹ Dashboard</button><div id="detailContent"></div></section>
@@ -48,9 +48,93 @@ function runInventorySearch(){
 }
 function clearSearchFilters(){['filterText','filterBrand','filterType','filterSize'].forEach(id=>document.getElementById(id).value='');runInventorySearch()}
 ['filterText','filterBrand','filterType','filterSize'].forEach(id=>document.getElementById(id).addEventListener(id==='filterText'?'input':'change',runInventorySearch));
+
+function groupOcrWordsIntoLines(words){
+ const sorted=(words||[]).filter(w=>w.text&&w.bbox).map(w=>({...w,text:String(w.text).trim(),cy:(w.bbox.y0+w.bbox.y1)/2})).sort((a,b)=>a.cy-b.cy||a.bbox.x0-b.bbox.x0);
+ const lines=[];
+ for(const w of sorted){
+  let line=lines.find(l=>Math.abs(l.cy-w.cy)<Math.max(10,(w.bbox.y1-w.bbox.y0)*.55));
+  if(!line){line={cy:w.cy,words:[]};lines.push(line)}
+  line.words.push(w);line.cy=line.words.reduce((n,x)=>n+x.cy,0)/line.words.length;
+ }
+ return lines.map(l=>({y:l.cy,x:Math.min(...l.words.map(w=>w.bbox.x0)),text:l.words.sort((a,b)=>a.bbox.x0-b.bbox.x0).map(w=>w.text).join(' ').replace(/\s+/g,' ').trim()})).sort((a,b)=>a.y-b.y);
+}
+function looksLikeWarehouseSku(text){
+ const t=(text||'').replace(/[^A-Z0-9]/gi,'').toUpperCase();
+ return t.length>=9&&t.length<=14&&/[A-Z]/.test(t)&&/[0-9]/.test(t)&&/^[A-Z0-9]+$/.test(t);
+}
+function inferWarehouseFields(description,category){
+ const desc=(description||'').replace(/\s+/g,' ').trim();
+ const tokens=desc.split(/\s+/).filter(Boolean);
+ const brand=tokens.length?tokens[0].replace(/[^A-Za-z&'-]/g,''):'';
+ const sizeMatch=desc.match(/\b(XXS|XS|S|SMALL|MEDIUM|MED|LARGE|L|XL|XXL|2XL|3XL|4XL|PETITE|REGULAR|TALL|SHORT|LONG|ONE SIZE|[0-9]{1,2}(?:\.[0-9])?(?:W|L)?)\b/i);
+ let size=sizeMatch?sizeMatch[0].toUpperCase():'';
+ if(['S','L','MED'].includes(size))size=({S:'Small',L:'Large',MED:'Medium'})[size];
+ const type=(category||'').replace(/\s+/g,' ').trim();
+ return {brand,type,size,description:desc};
+}
+async function readWarehouseScreen(file){
+ const status=document.getElementById('scanStatus');status.textContent='Recognizing warehouse product cards…';toast('Reading warehouse screen…');
+ try{
+  if(!window.Tesseract)throw Error('Text recognition did not load');
+  const url=URL.createObjectURL(file),img=new Image();
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  const scale=Math.min(2,Math.max(1,1800/Math.max(img.width,img.height)));
+  canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);
+  const result=await Tesseract.recognize(canvas,'eng',{logger:()=>{}});
+  const lines=groupOcrWordsIntoLines(result.data.words||[]);
+  const candidates=[];
+  for(let i=0;i<lines.length;i++){
+   const raw=lines[i].text.toUpperCase().replace(/\s/g,'');
+   const cleaned=raw.replace(/[^A-Z0-9]/g,'');
+   if(!looksLikeWarehouseSku(cleaned))continue;
+   const following=lines.slice(i+1).filter(l=>l.y-lines[i].y<canvas.height*.20);
+   const nextSkuY=lines.slice(i+1).find(l=>looksLikeWarehouseSku(l.text.toUpperCase().replace(/\s/g,'').replace(/[^A-Z0-9]/g,'')))?.y??Infinity;
+   const cardLines=following.filter(l=>l.y<nextSkuY);
+   const useful=cardLines.filter(l=>!/\b(QTY|PACK\s*TYPE|UNIT|LOCATION|WITHOUT\s*LP|STOCK\s*QTY)\b/i.test(l.text));
+   const description=useful[0]?.text||'';
+   const category=useful.slice(1).find(l=>/^(SMALL|WOMENS|WOMEN|MENS|MEN|LEATHER|PURSES|SLING|BAGS|WALLETS|ACCESSORIES|CLOTHING|SHOES|SMALL LEATHER GOODS)/i.test(l.text))?.text||useful[1]?.text||'';
+   const fields=inferWarehouseFields(description,category);
+   candidates.push({sku:cleaned,...fields,confidence:Math.round(result.data.confidence||0)});
+  }
+  const unique=[...new Map(candidates.map(c=>[c.sku,c])).values()];
+  if(!unique.length){status.textContent='No warehouse product cards found. Try a straight-on, clearer screenshot.';toast('No digital SKUs detected');return}
+  status.textContent=`Found ${unique.length} possible digital SKU${unique.length===1?'':'s'}. Review each card before saving.`;
+  showWarehouseReview(unique);
+  toast(`${unique.length} warehouse SKU${unique.length===1?'':'s'} detected`);
+ }catch(e){status.textContent='Warehouse recognition failed. Try a clearer image with the product cards fully visible.';toast('Warehouse scan failed')}
+}
+function showWarehouseReview(items){
+ const old=document.getElementById('warehouseReview');if(old)old.remove();
+ const card=document.createElement('section');card.id='warehouseReview';card.className='panel';
+ card.innerHTML='<strong>Review detected warehouse products</strong><p class="notice">Each detected warehouse SKU will be saved as an online/digital SKU. Its barcode will be generated automatically. Correct any fields before saving.</p><div id="warehouseCards"></div><button class="primary" type="button" id="saveWarehouseAll">Save all products</button><button class="secondary" type="button" id="cancelWarehouse" style="width:100%;margin-top:8px">Cancel</button>';
+ document.getElementById('scanStatus').after(card);
+ const host=card.querySelector('#warehouseCards');
+ items.forEach((item,index)=>{
+  const box=document.createElement('div');box.className='panel';box.dataset.index=index;
+  box.innerHTML='<div class="eyebrow">PRODUCT '+(index+1)+'</div><div class="field"><label>DIGITAL / ONLINE SKU</label><input data-field="sku" maxlength="100"></div><div class="field"><label>BRAND</label><input data-field="brand" maxlength="80"></div><div class="field"><label>ITEM TYPE</label><input data-field="type" maxlength="100"></div><div class="field"><label>SIZE</label><input data-field="size" maxlength="40"></div><div class="field"><label>PRODUCT DESCRIPTION (OPTIONAL)</label><input data-field="description" maxlength="180"></div><div class="fieldhint">Detected text confidence: '+item.confidence+'%</div>';
+  Object.entries(item).forEach(([key,value])=>{const input=box.querySelector('[data-field="'+key+'"]');if(input)input.value=value||''});
+  host.append(box);
+ });
+ card.querySelector('#saveWarehouseAll').onclick=()=>{
+  const boxes=[...host.querySelectorAll('[data-index]')],pending=[];
+  boxes.forEach(box=>{
+   const read=k=>box.querySelector('[data-field="'+k+'"]').value.trim();
+   const sku=read('sku'),brand=read('brand'),type=read('type'),size=read('size'),description=read('description');
+   if(!sku)return;
+   const duplicate=records.some(r=>(r.sku||'').toLowerCase()===sku.toLowerCase()||(r.physicalSku||'').toLowerCase()===sku.toLowerCase());
+   if(!duplicate)pending.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+pending.length),sku,physicalSku:'',brand,type,size,notes:description,created:Date.now(),updated:Date.now()});
+  });
+  if(!pending.length){toast('No new valid SKUs to save. Check duplicates and SKU fields.');return}
+  records.push(...pending);persist();card.remove();status.textContent=`Saved ${pending.length} digital warehouse product${pending.length===1?'':'s'}. Online SKU barcodes are available in each product record.`;toast(`${pending.length} products saved with digital SKUs`);show('home');
+ };
+ card.querySelector('#cancelWarehouse').onclick=()=>card.remove();
+}
+
 async function handleScanImage(event){
  const file=event.target.files&&event.target.files[0];if(!file)return;const mode=document.getElementById('scanMode').value;
- if(mode==='barcode'){await readBarcodeImage(file)}else{await readLabelPhoto({target:{files:[file],value:''}})}
+ if(mode==='barcode'){await readBarcodeImage(file)}else if(mode==='warehouse'){await readWarehouseScreen(file)}else{await readLabelPhoto({target:{files:[file],value:''}})}
  event.target.value='';
 }
 async function readBarcodeImage(file){
